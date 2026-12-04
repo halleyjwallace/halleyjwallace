@@ -197,11 +197,29 @@
                                 <strong>83%</strong>. Every participant improved by 30–40 percentage points.
                             </p>
 
-                            <!-- MEDIA SLOT: hero video. Replace this div with:
-                                 <div class="proj-video-wrap"><video src="assets/videos/haptic_demo.mp4" controls muted playsinline></video></div> -->
-                            <div class="media-slot media-slot-wide">
-                                <i class="fas fa-video"></i>
-                                <span>Video coming soon: grasping soft and hard objects with haptics on</span>
+                            <div class="proj-split-row">
+                                <div>
+                                    <h3 class="haptic-h3" style="margin-top:0.5rem;">How it works</h3>
+                                    <p>
+                                        The video shows the final device in use. I designed a sensing
+                                        mechanism with <strong>two force sensors at the tips of the end
+                                        effectors</strong> to detect contact, plus a <strong>flex
+                                        sensor</strong> on the hinge that measures the change in resistance
+                                        as the jaws close on hard vs. soft materials.
+                                    </p>
+                                    <p>
+                                        During a short training step, the algorithm learns the
+                                        <strong>range of resistance change</strong> that separates hard from
+                                        soft objects. In use, it compares each grasp against that range to
+                                        decide the motor output, which sets how much skin stretch the user
+                                        feels on the forearm: a <strong>light stretch for hard</strong>
+                                        objects and a <strong>heavy stretch for soft</strong> ones.
+                                    </p>
+                                </div>
+                                <div class="proj-split-video haptic-video">
+                                    <video src="assets/videos/haptic_demo.mp4#t=0.5" controls muted playsinline preload="metadata"></video>
+                                    <p class="gallery-caption" style="padding:0.4rem 0.5rem;font-size:0.74rem;background:var(--bg-alt);font-style:italic;color:var(--text-muted);">The final device: stretch varies with material stiffness (hard vs. soft).</p>
+                                </div>
                             </div>
 
                             <h3 class="haptic-h3">The problem</h3>
@@ -210,7 +228,7 @@
                                 and loses most of the sense of touch, so it's hard to judge how stiff or soft
                                 tissue is. Full force-feedback systems need large motors. <strong>Skin
                                 stretch</strong>, where a small contact slides the skin sideways, is a much
-                                more compact way to return some of that information to the hand.
+                                more compact way to return some of that information to the user.
                             </p>
                             <p>
                                 The key observation: at a similar grip force, a soft object lets the jaws
@@ -280,7 +298,7 @@
                                  <figure class="proj-photo-item"><img src="assets/images/FILE.jpg" alt="..."><figcaption>...</figcaption></figure> -->
                             <div class="proj-photo-grid">
                                 <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the instrumented grasper (FSRs and flex sensor)</span></div>
-                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the skin-stretch device on the hand</span></div>
+                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the skin-stretch device on the forearm</span></div>
                                 <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the hand-soldered perfboard</span></div>
                                 <div class="media-slot"><i class="fas fa-desktop"></i><span>Screenshot coming soon: the MATLAB app during a live session</span></div>
                             </div>

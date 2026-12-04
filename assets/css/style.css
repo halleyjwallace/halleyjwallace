@@ -2149,3 +2149,4 @@ footer {
 @media (max-width: 768px) {
     .haptic-spec-grid { grid-template-columns: 1fr; }
 }
+.haptic-video video { max-height: 560px; background: #000; }

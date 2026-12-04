@@ -2292,3 +2292,35 @@ footer {
 @media (max-width: 640px) {
     .proj-strip { grid-auto-flow: column; grid-auto-columns: 120px; grid-template-columns: none; overflow-x: auto; padding-bottom: 0.25rem; }
 }
+
+/* ===========================
+   Always-visible scrollbar + scroll progress bar
+=========================== */
+/* Chrome, Safari, Edge: styling the scrollbar keeps it visible on macOS */
+html::-webkit-scrollbar { width: 12px; }
+html::-webkit-scrollbar-track { background: var(--bg-alt); }
+html::-webkit-scrollbar-thumb {
+    background: var(--accent-mid);
+    border-radius: 6px;
+    border: 3px solid var(--bg-alt);
+}
+html::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+/* Firefox */
+@supports (-moz-appearance: none) {
+    html { scrollbar-color: var(--accent-mid) var(--bg-alt); scrollbar-width: auto; }
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    z-index: 1001;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.scroll-progress.no-scroll { opacity: 0; }

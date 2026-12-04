@@ -257,3 +257,25 @@ navLinks.addEventListener('click', e => {
     // Arriving on projects.html#id: the browser jumps to #id after load, so undo that jump
     window.addEventListener('load', () => { if (location.hash) window.scrollTo(0, 0); });
 })();
+
+// Thin bar at the top that fills as you scroll, showing there is more below
+(() => {
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    let queued = false;
+    const update = () => {
+        queued = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.classList.toggle('no-scroll', max <= 4);
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('hashchange', request);
+    window.addEventListener('load', request);
+    new ResizeObserver(request).observe(document.body);
+    update();
+})();

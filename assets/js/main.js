@@ -130,7 +130,7 @@ navLinks.addEventListener('click', e => {
             const sec = document.getElementById(btn.dataset.target);
             if (!sec) return;
             const firstImg = sec.querySelector('img');
-            const thumb = btn.dataset.thumb || (firstImg && firstImg.getAttribute('src'));
+            const thumb = btn.dataset.thumb || (firstImg && (firstImg.dataset.src || firstImg.getAttribute('src')));
             const badge = sec.querySelector('.accordion-badge');
             const title = sec.querySelector('.accordion-header h2');
 
@@ -189,9 +189,16 @@ navLinks.addEventListener('click', e => {
                 const body = sec.querySelector('.accordion-body');
                 if (on) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
             });
+            // Load this project's images and videos only when it is opened
+            target.querySelectorAll('[data-src]').forEach(el => {
+                el.src = el.dataset.src;
+                el.removeAttribute('data-src');
+            });
             sidebarBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
         }
         window.scrollTo(0, 0);
+        // The browser's own jump to #id can land after this; reset once more
+        requestAnimationFrame(() => window.scrollTo(0, 0));
     }
 
     sidebarBtns.forEach(btn => {

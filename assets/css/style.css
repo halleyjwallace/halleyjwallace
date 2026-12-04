@@ -2108,8 +2108,30 @@ footer {
     background: #000;
     display: block;
 }
+.haptic-grid-two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: calc((100% - 1.7rem) * 2 / 3 + 0.85rem);
+}
+.haptic-video video { max-height: 560px; background: #000; }
+.haptic-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.haptic-spec {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+.haptic-spec h4 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--accent); }
+.haptic-spec ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.55; }
+.haptic-spec li { margin-bottom: 0.3rem; }
+@media (max-width: 768px) {
+    .haptic-spec-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
-    .haptic-grid { grid-template-columns: 1fr; }
+    .haptic-grid, .haptic-grid-two { grid-template-columns: 1fr; max-width: none; }
 }
 
 /* Expandable images */

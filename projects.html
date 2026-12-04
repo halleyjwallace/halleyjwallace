@@ -191,34 +191,42 @@
                         </button>
                         <div class="accordion-body" hidden>
 
-                            <h3 class="haptic-h3">Background</h3>
-                            <p>
-                                In laparoscopic surgery, the surgeon works through long tools that pivot at
-                                the incision. This <strong>fulcrum effect</strong> reverses and scales hand
-                                motion and dulls what the surgeon feels, so it's hard to tell how stiff or
-                                soft tissue is. My goal was to improve how accurately a surgeon can classify
-                                materials by giving back some of that sense of touch through
-                                <strong>skin stretch</strong> on the forearm.
-                            </p>
+                            <div class="proj-split-row">
+                                <div>
+                                <h3 class="haptic-h3" style="margin-top:0.25rem;">Background</h3>
+                                <p>
+                                    In laparoscopic surgery, the surgeon works through long tools that pivot at
+                                    the incision. This <strong>fulcrum effect</strong> reverses and scales hand
+                                    motion and dulls what the surgeon feels, so it's hard to tell how stiff or
+                                    soft tissue is. My goal was to improve how accurately a surgeon can classify
+                                    materials by giving back some of that sense of touch through
+                                    <strong>skin stretch</strong> on the forearm.
+                                </p>
 
-                            <h3 class="haptic-h3">How it works</h3>
-                            <p>
-                                Hard and soft objects differ in <strong>compliance</strong>, which is how
-                                much an object deforms when you push on it. Squeeze a hard object and the
-                                jaws barely move. Squeeze a soft object with the same force and it deforms,
-                                so the jaws close further. Force alone can't tell them apart, but force
-                                together with how far the jaws travel can.
-                            </p>
-                            <p>
-                                I developed a mechanism with two <strong>force sensors</strong> at the tips
-                                of the end effectors to detect contact and a <strong>flex sensor</strong>
-                                that measures how far the jaws close through its change in resistance. In
-                                the interface I built, the user grasps a soft and a hard object a few times
-                                each, and the system learns the range that separates them. After that, every
-                                grasp is compared to that range to choose the motor output: a
-                                <strong>light stretch</strong> for hard objects and a <strong>heavy
-                                stretch</strong> for soft ones.
-                            </p>
+                                <h3 class="haptic-h3">How it works</h3>
+                                <p>
+                                    Hard and soft objects differ in <strong>compliance</strong>, which is how
+                                    much an object deforms when you push on it. Squeeze a hard object and the
+                                    jaws barely move. Squeeze a soft object with the same force and it deforms,
+                                    so the jaws close further. Force alone can't tell them apart, but force
+                                    together with how far the jaws travel can.
+                                </p>
+                                <p>
+                                    I developed a mechanism with two <strong>force sensors</strong> at the tips
+                                    of the end effectors to detect contact and a <strong>flex sensor</strong>
+                                    that measures how far the jaws close through its change in resistance. In
+                                    the interface I built, the user grasps a soft and a hard object a few times
+                                    each, and the system learns the range that separates them. After that, every
+                                    grasp is compared to that range to choose the motor output: a
+                                    <strong>light stretch</strong> for hard objects and a <strong>heavy
+                                    stretch</strong> for soft ones.
+                                </p>
+                                </div>
+                                <div class="proj-split-video haptic-video">
+                                    <video src="assets/videos/haptic_demo.mp4#t=0.5" controls muted playsinline preload="metadata"></video>
+                                    <p class="gallery-caption" style="padding:0.4rem 0.5rem;font-size:0.74rem;background:var(--bg-alt);font-style:italic;color:var(--text-muted);">Final design: the skin stretch changes with material stiffness.</p>
+                                </div>
+                            </div>
 
                             <div class="proj-photo-grid haptic-grid">
                                 <figure class="proj-photo-item zoomable">
@@ -235,20 +243,34 @@
                                 </figure>
                             </div>
 
-                            <h3 class="haptic-h3">Hardware</h3>
-                            <ul class="acc-conf-list">
-                                <li><strong>Arduino Nano Every</strong> reads the sensors and drives the motors in real time</li>
-                                <li><strong>2 force-sensing resistors</strong> at the jaw tips detect contact</li>
-                                <li><strong>Flex sensor</strong> on the grasper measures jaw closure</li>
-                                <li><strong>2 servo motors</strong> on a rack-and-pinion mechanism stretch the skin, moving in opposite directions (adapted from the open-source QuadStretcher)</li>
-                                <li><strong>Hand-soldered perfboard</strong> connects the sensors, motors, and microcontroller</li>
-                            </ul>
+                            <h3 class="haptic-h3">Hardware &amp; firmware</h3>
+                            <div class="haptic-spec-grid">
+                                <div class="haptic-spec">
+                                    <h4><i class="fas fa-microchip"></i> Hardware</h4>
+                                    <ul>
+                                        <li><strong>Arduino Nano Every</strong> (ATmega4809), USB serial to MATLAB at 115200 baud</li>
+                                        <li><strong>2 × FSRs</strong> with 22 kΩ pull-downs detect contact (0.15 V threshold)</li>
+                                        <li><strong>Flex sensor</strong> on the hinge (10 kΩ divider) measures jaw closure</li>
+                                        <li><strong>2 × servos</strong> drive rack-and-pinion stretch contacts. The second is mirrored (180° − θ) so the two move in opposite directions</li>
+                                        <li>21.6 mm pinion pitch diameter, so ~0.19 mm of rack travel per degree</li>
+                                        <li>Hand-soldered perfboard with the Nano mounted upside down, dividers and servo headers</li>
+                                    </ul>
+                                </div>
+                                <div class="haptic-spec">
+                                    <h4><i class="fas fa-wave-square"></i> Firmware &amp; signal processing</h4>
+                                    <ul>
+                                        <li><strong>50 Hz</strong> control loop, streaming data at 25 Hz</li>
+                                        <li><strong>16× oversampling</strong> with a discarded settling read after each ADC channel switch</li>
+                                        <li><strong>Exponential smoothing filter</strong>, <code>y += α(x − y)</code>, with adjustable α (default 0.3)</li>
+                                        <li><strong>Contact detection with hysteresis</strong>: on at ≥ 0.15 V, off below half that, so noise can't make the motors chatter</li>
+                                        <li><strong>Flex measure independent of the resistor</strong>: R<sub>rel</sub> = (5 − V)/V, then ΔR% = |R<sub>rel</sub>/R<sub>ref</sub> − 1| × 100, referenced at first touch or with the jaws open</li>
+                                        <li><strong>Slew-rate limit</strong> (20–300 °/s) for smooth stretch</li>
+                                        <li>Settings saved in EEPROM and set through a text command protocol, so the device runs without the PC</li>
+                                    </ul>
+                                </div>
+                            </div>
 
-                            <div class="proj-photo-grid haptic-grid">
-                                <figure class="proj-photo-item haptic-video-tile">
-                                    <video src="assets/videos/haptic_demo.mp4#t=0.5" controls muted playsinline preload="metadata"></video>
-                                    <figcaption>Final device: the stretch changes with stiffness.</figcaption>
-                                </figure>
+                            <div class="proj-photo-grid haptic-grid haptic-grid-two">
                                 <figure class="proj-photo-item zoomable">
                                     <img src="assets/images/haptic_wearable.jpg" alt="Rack-and-pinion skin-stretch wearable with two servos on the forearm" loading="lazy">
                                     <figcaption>Rack-and-pinion skin-stretch wearable.</figcaption>

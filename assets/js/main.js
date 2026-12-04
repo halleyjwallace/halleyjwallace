@@ -160,7 +160,48 @@ navLinks.addEventListener('click', e => {
         });
         gallery.appendChild(grid);
     });
+    // Research page: show the Technical Skills list on the overview as tags
+    const skills = document.querySelector('.sidebar-skills');
+    if (skills) {
+        const label = document.createElement('p');
+        label.className = 'proj-gallery-label';
+        label.textContent = skills.querySelector('.sidebar-label').textContent;
+        const tags = document.createElement('div');
+        tags.className = 'proj-tools';
+        skills.querySelectorAll('li').forEach(li => {
+            const t = document.createElement('span');
+            t.className = 'proj-tool-tag';
+            t.textContent = li.textContent;
+            tags.appendChild(t);
+        });
+        gallery.append(label, tags);
+    }
     layout.parentNode.insertBefore(gallery, layout);
+
+    // Row of image tiles above the open project, for switching between projects
+    const strip = document.createElement('nav');
+    strip.className = 'proj-strip';
+    strip.setAttribute('aria-label', 'All projects');
+    sidebarBtns.forEach(btn => {
+        const sec = document.getElementById(btn.dataset.target);
+        if (!sec) return;
+        const tile = document.createElement('a');
+        tile.className = 'proj-strip-tile';
+        tile.href = '#' + sec.id;
+        tile.dataset.target = sec.id;
+        if (btn.dataset.thumb) {
+            const img = document.createElement('img');
+            img.src = btn.dataset.thumb;
+            img.alt = '';
+            img.loading = 'lazy';
+            tile.appendChild(img);
+        }
+        const t = document.createElement('span');
+        const st = btn.querySelector('.sidebar-title');
+        t.textContent = st ? st.textContent : btn.textContent.trim();
+        tile.appendChild(t);
+        strip.appendChild(tile);
+    });
 
     // "Back to all" link above the open project
     const back = document.createElement('a');
@@ -169,6 +210,7 @@ navLinks.addEventListener('click', e => {
     back.innerHTML = '<i class="fas fa-arrow-left"></i> ' + (layout.dataset.allLabel || 'All projects');
     const content = layout.querySelector('.research-content');
     content.insertBefore(back, content.firstChild);
+    content.insertBefore(strip, back.nextSibling);
     back.addEventListener('click', e => {
         e.preventDefault();
         history.pushState(null, '', location.pathname + location.search);
@@ -195,6 +237,11 @@ navLinks.addEventListener('click', e => {
                 el.removeAttribute('data-src');
             });
             sidebarBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+            strip.querySelectorAll('.proj-strip-tile').forEach(tile => {
+                const on = tile.dataset.target === id;
+                tile.classList.toggle('active', on);
+                if (on) tile.setAttribute('aria-current', 'page'); else tile.removeAttribute('aria-current');
+            });
         }
         window.scrollTo(0, 0);
         // The browser's own jump to #id can land after this; reset once more
@@ -207,4 +254,6 @@ navLinks.addEventListener('click', e => {
     window.addEventListener('hashchange', () => show(location.hash.slice(1)));
     document.body.classList.add('proj-gallery-ready');
     show(location.hash.slice(1));
+    // Arriving on projects.html#id: the browser jumps to #id after load, so undo that jump
+    window.addEventListener('load', () => { if (location.hash) window.scrollTo(0, 0); });
 })();

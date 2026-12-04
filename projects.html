@@ -54,7 +54,7 @@
                             <span class="sidebar-num">02</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Skin-Stretch Haptic Grasper</span>
-                                <span class="sidebar-sub">MAE 6800 · In Progress</span>
+                                <span class="sidebar-sub">MAE 6800 · 2026</span>
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
@@ -180,47 +180,184 @@
                         </div>
                     </div>
 
-                    <!-- 02 Haptics: skin-stretch grasper (in progress) -->
+                    <!-- 02 Haptics: skin-stretch grasper -->
                     <div class="accordion-section" id="haptics">
                         <button class="accordion-header" aria-expanded="false">
                             <div class="accordion-header-text">
-                                <span class="accordion-badge progress-badge">In Progress · MAE 6800 · 2026</span>
+                                <span class="accordion-badge darpa-badge">MAE 6800 · 2026</span>
                                 <h2>Skin-Stretch Haptic Feedback for Laparoscopic Grasping</h2>
                             </div>
                             <i class="fas fa-chevron-down accordion-icon"></i>
                         </button>
                         <div class="accordion-body" hidden>
 
-                            <p style="margin-top:1.25rem;">
-                                Developing a forearm-worn skin-stretch device to improve stiffness
-                                discrimination during laparoscopic grasping. <strong>Force-sensitive
-                                resistors</strong> on the forceps jaws will measure grasping force, and an
-                                <strong>Arduino</strong> will map that signal to a servo-driven
-                                <strong>rack-and-pinion</strong> that displaces a tactor on the forearm.
-                            </p>
-                            <p>
-                                We will characterize the relationship between grasping force, object
-                                stiffness, and tactor displacement, then compare stiffness identification
-                                with standard and haptic graspers in a user study.
+                            <p class="haptic-lead">
+                                In a 3-person pilot study, skin-stretch feedback raised soft-vs-hard
+                                identification accuracy from <strong>50% (chance)</strong> to
+                                <strong>83%</strong>. Every participant improved by 30–40 percentage points.
                             </p>
 
+                            <!-- MEDIA SLOT: hero video. Replace this div with:
+                                 <div class="proj-video-wrap"><video src="assets/videos/haptic_demo.mp4" controls muted playsinline></video></div> -->
+                            <div class="media-slot media-slot-wide">
+                                <i class="fas fa-video"></i>
+                                <span>Video coming soon: grasping soft and hard objects with haptics on</span>
+                            </div>
+
+                            <h3 class="haptic-h3">The problem</h3>
+                            <p>
+                                In laparoscopic (keyhole) surgery the surgeon works through long instruments
+                                and loses most of the sense of touch, so it's hard to judge how stiff or soft
+                                tissue is. Full force-feedback systems need large motors. <strong>Skin
+                                stretch</strong>, where a small contact slides the skin sideways, is a much
+                                more compact way to return some of that information to the hand.
+                            </p>
+                            <p>
+                                The key observation: at a similar grip force, a soft object lets the jaws
+                                close further than a hard one. Grip force alone can't tell them apart, since
+                                the force sensors read nearly the same for both. <strong>How far the jaws
+                                close after contact</strong> can.
+                            </p>
+
+                            <h3 class="haptic-h3">What I built</h3>
+                            <p>
+                                A mock laparoscopic grasper with sensors on the jaws and hinge, an Arduino
+                                running a real-time control loop, and a wearable rack-and-pinion stretch
+                                device adapted from the open-source <strong>QuadStretcher</strong>. A light
+                                stretch means hard and a heavy stretch means soft, delivered while the user
+                                is still grasping.
+                            </p>
+
+                            <div class="haptic-spec-grid">
+                                <div class="haptic-spec">
+                                    <h4><i class="fas fa-microchip"></i> Hardware</h4>
+                                    <ul>
+                                        <li><strong>Arduino Nano Every</strong> (ATmega4809), USB serial to MATLAB at 115200 baud</li>
+                                        <li><strong>2 × FSRs</strong> with 22 kΩ pull-downs detect contact (0.15 V threshold)</li>
+                                        <li><strong>Flex sensor</strong> on the hinge (10 kΩ divider) measures jaw closure</li>
+                                        <li><strong>2 × servos</strong> drive rack-and-pinion stretch contacts. The second is mirrored (180° − θ) so the two move in opposite directions</li>
+                                        <li>21.6 mm pinion pitch diameter, so ~0.19 mm of rack travel per degree</li>
+                                        <li>Hand-soldered perfboard with the Nano mounted upside down, dividers and servo headers</li>
+                                    </ul>
+                                </div>
+                                <div class="haptic-spec">
+                                    <h4><i class="fas fa-wave-square"></i> Firmware &amp; signal processing</h4>
+                                    <ul>
+                                        <li><strong>50 Hz</strong> control loop, streaming data at 25 Hz</li>
+                                        <li><strong>16× oversampling</strong> with a discarded settling read after each ADC channel switch</li>
+                                        <li><strong>Exponential smoothing filter</strong>, <code>y += α(x − y)</code>, with adjustable α (default 0.3)</li>
+                                        <li><strong>Contact detection with hysteresis</strong>: on at ≥ 0.15 V, off below half that, so noise can't make the motors chatter</li>
+                                        <li><strong>Flex measure independent of the resistor</strong>: R<sub>rel</sub> = (5 − V)/V, then ΔR% = |R<sub>rel</sub>/R<sub>ref</sub> − 1| × 100, referenced at first touch or with the jaws open</li>
+                                        <li><strong>Slew-rate limit</strong> (20–300 °/s) for smooth stretch</li>
+                                        <li>Settings saved in EEPROM and set through a text command protocol, so the device runs without the PC</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h4 class="haptic-h4">Compliance mode (the main control law)</h4>
+                            <ul class="acc-conf-list">
+                                <li><strong>No contact:</strong> servos at neutral (90°)</li>
+                                <li><strong>Contact, little closure (hard):</strong> light stretch, 8°</li>
+                                <li><strong>Contact, closure past the learned threshold (soft):</strong> heavy stretch, 40°</li>
+                                <li><strong>Release:</strong> both servos return to neutral</li>
+                            </ul>
+
+                            <h4 class="haptic-h4">MATLAB app</h4>
+                            <p>
+                                A one-screen MATLAB <code>uifigure</code> app: <em>Connect → Teach soft →
+                                Teach hard → Haptics ON</em>. During teaching the user grasps each object
+                                5 times. The app segments each grasp from FSR contact and places the
+                                light/heavy threshold halfway between the soft and hard averages. It
+                                automatically picks the flex reference that separates the two materials
+                                best, and warns if the grasps overlap or the sensor has drifted. The app
+                                also shows live sensor and motor plots (raw and filtered), runs a randomized
+                                <strong>blind test mode</strong> with haptics-off and haptics-on blocks that
+                                logs answers, response times and peak signals to CSV, and has a built-in
+                                self-test with simulated sensor data.
+                            </p>
+
+                            <!-- MEDIA SLOTS: build photos. Replace each div with:
+                                 <figure class="proj-photo-item"><img src="assets/images/FILE.jpg" alt="..."><figcaption>...</figcaption></figure> -->
+                            <div class="proj-photo-grid">
+                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the instrumented grasper (FSRs and flex sensor)</span></div>
+                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the skin-stretch device on the hand</span></div>
+                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the hand-soldered perfboard</span></div>
+                                <div class="media-slot"><i class="fas fa-desktop"></i><span>Screenshot coming soon: the MATLAB app during a live session</span></div>
+                            </div>
+
+                            <h3 class="haptic-h3">Results</h3>
+                            <p>
+                                <strong>Perception study.</strong> Participants couldn't see the objects.
+                                They grasped each one with the instrumented grasper and said whether it was
+                                soft or hard, first with haptics off and then with haptics on.
+                            </p>
+                            <figure class="proj-photo-item haptic-figure">
+                                <img src="assets/images/haptic_accuracy.png" alt="Bar chart: hard vs. soft identification accuracy. Haptics off 50% for all three users; haptics on 90%, 80%, 80%, average 83%.">
+                                <figcaption>Identification accuracy with haptics off vs. on. With haptics off, every participant was at chance (50%). With haptics on: 90%, 80% and 80% (average 83%).</figcaption>
+                            </figure>
+                            <p class="haptic-note">
+                                This is a small pilot (n = 3) with no statistical test. Treat it as a
+                                proof of concept, not a validated result.
+                            </p>
+
+                            <p>
+                                <strong>Early sensor check.</strong> An early recording, made with an older
+                                control mode, confirmed the design premise: peak FSR force was nearly the
+                                same for hard and soft objects (4.8 V vs 4.6 V), so force alone couldn't
+                                separate them. Flex change after contact averaged 5.7% (hard) vs 7.0% (soft).
+                                The ranges overlapped and the flex baseline had shifted between recordings,
+                                which is what pushed the design toward per-session teaching and drift
+                                warnings.
+                            </p>
+                            <figure class="proj-photo-item haptic-figure">
+                                <img src="assets/images/haptic_hard_vs_soft.png" alt="Dot plots: flex resistance change after touch (hard 5.7%, soft 7.0%) and peak force sensor (hard 4.8 V, soft 4.6 V).">
+                                <figcaption>Early sensor check: flex change after touch (left) and peak FSR voltage (right). Each dot is one grasp.</figcaption>
+                            </figure>
+
+                            <!-- MEDIA SLOT: blind test video. Replace with a proj-video-wrap <video>. -->
+                            <div class="media-slot media-slot-wide">
+                                <i class="fas fa-video"></i>
+                                <span>Video coming soon: a blind-test trial</span>
+                            </div>
+
+                            <h3 class="haptic-h3">Engineering challenges</h3>
+                            <ul class="acc-conf-list">
+                                <li><strong>Force doesn't separate materials.</strong> Both FSRs saturate near 4–5 V for soft and hard objects alike, so I made the FSR a touch switch only and measured stiffness through jaw closure.</li>
+                                <li><strong>Flex sensor drift.</strong> The resting value wandered from about 1 V to 3.1 V between sessions because of loose connections and the tape mount. Fixes: a relative-resistance metric, re-teaching at the start of each session, and an app warning when the open reading moves more than 0.2 V.</li>
+                                <li><strong>Servos can't control torque.</strong> Hobby servos control only position and speed, so "more stretch" became a bigger, speed-limited rotation (40° vs 8°).</li>
+                                <li><strong>Intermittent contact.</strong> Live logs showed FSR 1 dropping to 0 V while the jaws were still closed, which released the motors early. I traced this to a loose joint or wire, or to the object missing the FSR's active pad.</li>
+                                <li><strong>Usability.</strong> The first app had too many modes to be practical. I rebuilt it as a guided one-screen workflow where teaching stops on its own after 5 grasps.</li>
+                            </ul>
+
                             <div class="accordion-links-section">
-                                <h4>Skills I Will Build</h4>
+                                <h4>What I learned</h4>
                                 <ul class="acc-conf-list">
-                                    <li><strong>Haptic device design:</strong> wearable, servo-driven skin-stretch mechanisms</li>
-                                    <li><strong>Sensor integration:</strong> instrumenting and validating force sensing on surgical forceps</li>
-                                    <li><strong>Embedded control:</strong> real-time mapping of force signals to servo motion</li>
-                                    <li><strong>System characterization:</strong> force-displacement testing</li>
-                                    <li><strong>User study design:</strong> evaluating stiffness perception</li>
+                                    <li><strong>Choose the measurement from the physics.</strong> The obvious sensor (force) carried no information here. Thinking about how soft and hard materials behave under the same grip pointed to jaw closure instead.</li>
+                                    <li><strong>Real sensors drift.</strong> Using relative metrics, calibrating each session and having the software detect drift made the system far more robust than tuning fixed thresholds.</li>
+                                    <li><strong>Signal processing is a design trade-off.</strong> Oversampling, IIR smoothing, hysteresis and slew limits each trade responsiveness for stability, and the right balance depends on what the hand can feel.</li>
+                                    <li><strong>Hardware debugging starts with data.</strong> Logging raw and filtered signals live is what exposed the intermittent FSR contact. A multimeter and good solder joints did the rest.</li>
+                                    <li><strong>The interface is part of the device.</strong> A tool the operator finds confusing won't get used correctly, however good the control law is.</li>
+                                    <li><strong>Experiment design matters.</strong> Running a blind test showed me how ordering, practice effects and sample size limit what a pilot can claim.</li>
+                                </ul>
+
+                                <h4 style="margin-top:1.5rem;">Next steps</h4>
+                                <ul class="acc-conf-list">
+                                    <li>More reliable sensors: strain relief, fixing FSR 2, a rigid flex sensor mount</li>
+                                    <li>More participants, counterbalanced off/on order, and paired statistics</li>
+                                    <li>Continuous stretch that scales with stiffness, and more than two stiffness levels</li>
+                                    <li>Mounting the system on a real laparoscopic grasper</li>
                                 </ul>
 
                                 <div class="proj-tools">
-                                    <span class="proj-tool-tag">Haptics</span>
-                                    <span class="proj-tool-tag">Force-Sensitive Resistors</span>
-                                    <span class="proj-tool-tag">Arduino</span>
+                                    <span class="proj-tool-tag">Embedded C++ / Arduino</span>
+                                    <span class="proj-tool-tag">Real-Time Signal Processing</span>
+                                    <span class="proj-tool-tag">Sensor Circuits</span>
                                     <span class="proj-tool-tag">Servo Control</span>
-                                    <span class="proj-tool-tag">CAD</span>
-                                    <span class="proj-tool-tag">Additive Manufacturing</span>
+                                    <span class="proj-tool-tag">Soldering &amp; Debugging</span>
+                                    <span class="proj-tool-tag">MATLAB GUI</span>
+                                    <span class="proj-tool-tag">Haptics</span>
+                                    <span class="proj-tool-tag">Human-Subject Testing</span>
+                                    <span class="proj-tool-tag">Python / matplotlib</span>
                                 </div>
                             </div>
                         </div>

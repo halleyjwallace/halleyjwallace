@@ -2090,3 +2090,62 @@ footer {
 
     .project-card { padding: 1.75rem 1.5rem; }
 }
+
+/* ===========================
+   Haptics project page
+=========================== */
+.haptic-lead {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--bg-alt);
+    border-radius: 0 8px 8px 0;
+}
+.haptic-h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 1.75rem 0 0.6rem;
+}
+.haptic-h4 { margin: 1.25rem 0 0.5rem; font-size: 0.95rem; color: var(--text); }
+.haptic-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.haptic-spec {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+.haptic-spec h4 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--accent); }
+.haptic-spec ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.55; }
+.haptic-spec li { margin-bottom: 0.3rem; }
+.haptic-figure { margin: 1rem 0; }
+.haptic-figure img { aspect-ratio: auto; object-fit: contain; background: #fff; }
+.haptic-figure:hover img { transform: none; }
+.haptic-note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+
+/* Placeholder slot for photos/videos still to come */
+.media-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    aspect-ratio: 4 / 3;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: var(--bg-alt);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 1rem;
+}
+.media-slot i { font-size: 1.6rem; opacity: 0.5; }
+.media-slot-wide { aspect-ratio: 16 / 9; margin: 1.25rem 0; }
+
+@media (max-width: 768px) {
+    .haptic-spec-grid { grid-template-columns: 1fr; }
+}

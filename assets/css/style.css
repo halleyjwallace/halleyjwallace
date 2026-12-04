@@ -2184,3 +2184,69 @@ footer {
     font-size: 1.6rem;
     cursor: pointer;
 }
+
+/* ===========================
+   Project / research overview cards
+=========================== */
+.proj-gallery[hidden], .research-layout[hidden] { display: none; }
+.proj-gallery-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.85rem;
+}
+.proj-gallery-grid + .proj-gallery-label { margin-top: 2.25rem; }
+.proj-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
+}
+.proj-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.proj-card:hover, .proj-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-color: var(--accent);
+}
+.proj-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: var(--bg-alt);
+}
+.proj-card-body { padding: 0.85rem 1rem 1.1rem; }
+.proj-card-body .accordion-badge { font-size: 0.62rem; }
+.proj-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin: 0.55rem 0 0;
+    color: var(--text);
+}
+.proj-card:hover h3 { color: var(--accent); }
+.proj-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+}
+.proj-back:hover { text-decoration: underline; }
+/* One project at a time: header is a title, not a toggle */
+.proj-gallery-ready .accordion-header { cursor: default; pointer-events: none; }
+.proj-gallery-ready .accordion-icon { display: none; }

@@ -42,23 +42,23 @@
                 <aside class="research-sidebar">
                     <p class="sidebar-label">Projects</p>
                     <nav class="sidebar-nav">
-                        <button class="sidebar-btn active" data-target="perception">
+                        <button class="sidebar-btn active" data-target="haptics" data-thumb="assets/images/thumbs/haptics.jpg">
                             <span class="sidebar-num">01</span>
-                            <span class="sidebar-info">
-                                <span class="sidebar-title">Robot Camera Sensor Simulation</span>
-                                <span class="sidebar-sub">MAE 5810 · Fall 2026</span>
-                            </span>
-                            <i class="fas fa-chevron-right sidebar-arrow"></i>
-                        </button>
-                        <button class="sidebar-btn" data-target="haptics">
-                            <span class="sidebar-num">02</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Skin-Stretch Haptic Grasper</span>
                                 <span class="sidebar-sub">MAE 6800 · 2026</span>
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="pathrobotics">
+                        <button class="sidebar-btn" data-target="perception" data-thumb="assets/images/thumbs/perception.jpg">
+                            <span class="sidebar-num">02</span>
+                            <span class="sidebar-info">
+                                <span class="sidebar-title">Robot Camera Sensor Simulation</span>
+                                <span class="sidebar-sub">MAE 5810 · Fall 2026</span>
+                            </span>
+                            <i class="fas fa-chevron-right sidebar-arrow"></i>
+                        </button>
+                        <button class="sidebar-btn" data-target="pathrobotics" data-thumb="assets/images/thumbs/pathrobotics.jpg">
                             <span class="sidebar-num">03</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Path Robotics Internship</span>
@@ -66,7 +66,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="ecofiltro">
+                        <button class="sidebar-btn" data-target="ecofiltro" data-thumb="assets/images/thumbs/ecofiltro.jpg">
                             <span class="sidebar-num">04</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Reusable Suction Filter</span>
@@ -74,7 +74,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="preeclampsia">
+                        <button class="sidebar-btn" data-target="preeclampsia" data-thumb="assets/images/thumbs/preeclampsia.jpg">
                             <span class="sidebar-num">05</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Preeclampsia Detection Device</span>
@@ -82,7 +82,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="lumbar">
+                        <button class="sidebar-btn" data-target="lumbar" data-thumb="assets/images/thumbs/lumbar.jpg">
                             <span class="sidebar-num">06</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Wearable Lumbar Sensor</span>
@@ -94,7 +94,7 @@
 
                     <p class="sidebar-label" style="margin-top:1.75rem;">Outreach</p>
                     <nav class="sidebar-nav">
-                        <button class="sidebar-btn" data-target="medrobo">
+                        <button class="sidebar-btn" data-target="medrobo" data-thumb="assets/images/thumbs/medrobo.jpg">
                             <span class="sidebar-num">07</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Medical Robotics Club</span>
@@ -102,7 +102,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="lbat">
+                        <button class="sidebar-btn" data-target="lbat" data-thumb="assets/images/thumbs/lbat.jpg">
                             <span class="sidebar-num">08</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Study Abroad</span>
@@ -116,71 +116,7 @@
                 <!-- Accordion content -->
                 <main class="research-content">
 
-                    <!-- 01 Robot Perception: camera sensor simulation -->
-                    <div class="accordion-section open" id="perception">
-                        <button class="accordion-header" aria-expanded="true">
-                            <div class="accordion-header-text">
-                                <span class="accordion-badge darpa-badge">MAE 5810 · 2026</span>
-                                <h2>Pinhole RGB Camera Sensor on a KUKA Robotic Arm</h2>
-                            </div>
-                            <i class="fas fa-chevron-down accordion-icon" style="transform:rotate(180deg)"></i>
-                        </button>
-                        <div class="accordion-body">
-
-                            <p style="margin-top:1.25rem;">
-                                Modeled a virtual RGB pinhole camera on the end effector of a seven-joint
-                                <strong>KUKA iiwa</strong> arm in <strong>PyBullet</strong>, loaded from its
-                                <strong>URDF</strong>. Derived the 3D-to-2D measurement equations from the
-                                camera pose and field of view to predict where a target appears in the image.
-                            </p>
-                            <p>
-                                Validated the model against independent <strong>OpenCV</strong> detections
-                                while varying camera translation, tilt, field of view, target size, and line
-                                of sight, with a baseline error of <strong>2.91 pixels</strong> on a
-                                640 × 480 image.
-                            </p>
-
-                            <div class="proj-photo-grid">
-                                <figure class="proj-photo-item no-crop">
-                                    <img src="assets/images/perception_los_clear.jpg" alt="PyBullet simulation of a KUKA arm beside its end-effector camera view, with the red cube detected">
-                                    <figcaption>PyBullet simulation and end-effector camera view with the OpenCV detection.</figcaption>
-                                </figure>
-                                <figure class="proj-photo-item no-crop">
-                                    <img src="assets/images/perception_los_blocked.jpg" alt="Gray obstacle blocking the camera's view of the red cube">
-                                    <figcaption>Line-of-sight test with an obstacle blocking the target.</figcaption>
-                                </figure>
-                            </div>
-
-                            <div class="accordion-links-section">
-                                <h4>Skills &amp; Methods</h4>
-                                <ul class="acc-conf-list">
-                                    <li><strong>Robot simulation:</strong> URDF model loading and inverse kinematics in PyBullet</li>
-                                    <li><strong>Camera modeling:</strong> pinhole projection and field-of-view to focal-length conversion</li>
-                                    <li><strong>Coordinate transforms:</strong> rotation matrices between the end-effector, camera, and world frames</li>
-                                    <li><strong>Computer vision:</strong> HSV thresholding, contour selection, and bounding-box detection in OpenCV</li>
-                                    <li><strong>Model validation:</strong> sensitivity analysis, controlled parameter sweeps, and pixel error analysis</li>
-                                </ul>
-
-                                <div class="proj-tools">
-                                    <span class="proj-tool-tag">Python</span>
-                                    <span class="proj-tool-tag">PyBullet</span>
-                                    <span class="proj-tool-tag">OpenCV</span>
-                                    <span class="proj-tool-tag">NumPy</span>
-                                    <span class="proj-tool-tag">URDF</span>
-                                    <span class="proj-tool-tag">Inverse Kinematics</span>
-                                </div>
-
-                                <h4 style="margin-top:1.5rem;">Link</h4>
-                                <div class="acc-featured-links">
-                                    <a href="https://github.com/halleyjwallace/RobotPerception_RobotWithCameraSensor_Sim" target="_blank" rel="noopener" class="feat-link-btn">
-                                        <i class="fab fa-github"></i> Report &amp; Figures on GitHub
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 02 Haptics: skin-stretch grasper -->
+                    <!-- 01 Haptics: skin-stretch grasper -->
                     <div class="accordion-section" id="haptics">
                         <button class="accordion-header" aria-expanded="false">
                             <div class="accordion-header-text">
@@ -323,6 +259,70 @@
                                 <div class="acc-featured-links">
                                     <a href="https://github.com/halleyjwallace/haptic-stretch-grasper" target="_blank" rel="noopener" class="feat-link-btn">
                                         <i class="fab fa-github"></i> Code on GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 02 Robot Perception: camera sensor simulation -->
+                    <div class="accordion-section open" id="perception">
+                        <button class="accordion-header" aria-expanded="true">
+                            <div class="accordion-header-text">
+                                <span class="accordion-badge darpa-badge">MAE 5810 · 2026</span>
+                                <h2>Pinhole RGB Camera Sensor on a KUKA Robotic Arm</h2>
+                            </div>
+                            <i class="fas fa-chevron-down accordion-icon" style="transform:rotate(180deg)"></i>
+                        </button>
+                        <div class="accordion-body">
+
+                            <p style="margin-top:1.25rem;">
+                                Modeled a virtual RGB pinhole camera on the end effector of a seven-joint
+                                <strong>KUKA iiwa</strong> arm in <strong>PyBullet</strong>, loaded from its
+                                <strong>URDF</strong>. Derived the 3D-to-2D measurement equations from the
+                                camera pose and field of view to predict where a target appears in the image.
+                            </p>
+                            <p>
+                                Validated the model against independent <strong>OpenCV</strong> detections
+                                while varying camera translation, tilt, field of view, target size, and line
+                                of sight, with a baseline error of <strong>2.91 pixels</strong> on a
+                                640 × 480 image.
+                            </p>
+
+                            <div class="proj-photo-grid">
+                                <figure class="proj-photo-item no-crop">
+                                    <img src="assets/images/perception_los_clear.jpg" alt="PyBullet simulation of a KUKA arm beside its end-effector camera view, with the red cube detected">
+                                    <figcaption>PyBullet simulation and end-effector camera view with the OpenCV detection.</figcaption>
+                                </figure>
+                                <figure class="proj-photo-item no-crop">
+                                    <img src="assets/images/perception_los_blocked.jpg" alt="Gray obstacle blocking the camera's view of the red cube">
+                                    <figcaption>Line-of-sight test with an obstacle blocking the target.</figcaption>
+                                </figure>
+                            </div>
+
+                            <div class="accordion-links-section">
+                                <h4>Skills &amp; Methods</h4>
+                                <ul class="acc-conf-list">
+                                    <li><strong>Robot simulation:</strong> URDF model loading and inverse kinematics in PyBullet</li>
+                                    <li><strong>Camera modeling:</strong> pinhole projection and field-of-view to focal-length conversion</li>
+                                    <li><strong>Coordinate transforms:</strong> rotation matrices between the end-effector, camera, and world frames</li>
+                                    <li><strong>Computer vision:</strong> HSV thresholding, contour selection, and bounding-box detection in OpenCV</li>
+                                    <li><strong>Model validation:</strong> sensitivity analysis, controlled parameter sweeps, and pixel error analysis</li>
+                                </ul>
+
+                                <div class="proj-tools">
+                                    <span class="proj-tool-tag">Python</span>
+                                    <span class="proj-tool-tag">PyBullet</span>
+                                    <span class="proj-tool-tag">OpenCV</span>
+                                    <span class="proj-tool-tag">NumPy</span>
+                                    <span class="proj-tool-tag">URDF</span>
+                                    <span class="proj-tool-tag">Inverse Kinematics</span>
+                                </div>
+
+                                <h4 style="margin-top:1.5rem;">Link</h4>
+                                <div class="acc-featured-links">
+                                    <a href="https://github.com/halleyjwallace/RobotPerception_RobotWithCameraSensor_Sim" target="_blank" rel="noopener" class="feat-link-btn">
+                                        <i class="fab fa-github"></i> Report &amp; Figures on GitHub
                                     </a>
                                 </div>
                             </div>
@@ -762,65 +762,5 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
-    <script>
-        const sidebarBtns = document.querySelectorAll('.sidebar-btn');
-        const sections    = document.querySelectorAll('.accordion-section');
-
-        function openSection(id) {
-            sections.forEach(sec => {
-                const isTarget = sec.id === id;
-                const body   = sec.querySelector('.accordion-body');
-                const icon   = sec.querySelector('.accordion-icon');
-                const header = sec.querySelector('.accordion-header');
-                sec.classList.toggle('open', isTarget);
-                header.setAttribute('aria-expanded', isTarget);
-                if (isTarget) {
-                    body.removeAttribute('hidden');
-                    icon.style.transform = 'rotate(180deg)';
-                } else {
-                    body.setAttribute('hidden', '');
-                    icon.style.transform = '';
-                }
-            });
-            sidebarBtns.forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.target === id);
-            });
-        }
-
-        sidebarBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = btn.dataset.target;
-                openSection(id);
-                document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-
-        document.querySelectorAll('.accordion-header').forEach(header => {
-            header.addEventListener('click', () => {
-                const section = header.closest('.accordion-section');
-                const isOpen  = section.classList.contains('open');
-                if (isOpen) {
-                    const body = section.querySelector('.accordion-body');
-                    const icon = section.querySelector('.accordion-icon');
-                    section.classList.remove('open');
-                    header.setAttribute('aria-expanded', 'false');
-                    body.setAttribute('hidden', '');
-                    icon.style.transform = '';
-                    sidebarBtns.forEach(btn => {
-                        if (btn.dataset.target === section.id) btn.classList.remove('active');
-                    });
-                } else {
-                    openSection(section.id);
-                }
-            });
-        });
-
-        // Open the linked project when arriving from a deep link (e.g. projects.html#haptics)
-        const linked = location.hash && document.getElementById(location.hash.slice(1));
-        if (linked && linked.classList.contains('accordion-section')) {
-            openSection(linked.id);
-            linked.scrollIntoView({ block: 'start' });
-        }
-    </script>
 </body>
 </html>

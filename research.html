@@ -38,13 +38,13 @@
 
     <section class="section">
         <div class="container">
-            <div class="research-layout">
+            <div class="research-layout" data-all-label="All research">
 
                 <!-- Sidebar -->
                 <aside class="research-sidebar">
                     <p class="sidebar-label">Research Areas</p>
                     <nav class="sidebar-nav">
-                        <button class="sidebar-btn active" data-target="thesis">
+                        <button class="sidebar-btn active" data-target="thesis" data-thumb="assets/images/thumbs/thesis.jpg">
                             <span class="sidebar-num">01</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Microplastic Collection Robot</span>
@@ -52,7 +52,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="darpa">
+                        <button class="sidebar-btn" data-target="darpa" data-thumb="assets/images/thumbs/darpa.jpg">
                             <span class="sidebar-num">02</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Squid-Inspired Superpropulsion</span>
@@ -60,7 +60,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="manu">
+                        <button class="sidebar-btn" data-target="manu" data-thumb="assets/images/thumbs/manu.jpg">
                             <span class="sidebar-num">03</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Manu Jumping</span>
@@ -68,7 +68,7 @@
                             </span>
                             <i class="fas fa-chevron-right sidebar-arrow"></i>
                         </button>
-                        <button class="sidebar-btn" data-target="mudskipper">
+                        <button class="sidebar-btn" data-target="mudskipper" data-thumb="assets/images/thumbs/mudskipper.jpg">
                             <span class="sidebar-num">04</span>
                             <span class="sidebar-info">
                                 <span class="sidebar-title">Mudskipper Locomotion</span>
@@ -379,62 +379,5 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
-    <script>
-        // Sidebar + accordion logic
-        const sidebarBtns = document.querySelectorAll('.sidebar-btn');
-        const sections    = document.querySelectorAll('.accordion-section');
-
-        function openSection(id) {
-            sections.forEach(sec => {
-                const isTarget = sec.id === id;
-                const body     = sec.querySelector('.accordion-body');
-                const icon     = sec.querySelector('.accordion-icon');
-                const header   = sec.querySelector('.accordion-header');
-                sec.classList.toggle('open', isTarget);
-                header.setAttribute('aria-expanded', isTarget);
-                if (isTarget) {
-                    body.removeAttribute('hidden');
-                    icon.style.transform = 'rotate(180deg)';
-                } else {
-                    body.setAttribute('hidden', '');
-                    icon.style.transform = '';
-                }
-            });
-            sidebarBtns.forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.target === id);
-            });
-        }
-
-        // Sidebar click → open section + scroll
-        sidebarBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = btn.dataset.target;
-                openSection(id);
-                document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-
-        // Accordion header click → toggle
-        document.querySelectorAll('.accordion-header').forEach(header => {
-            header.addEventListener('click', () => {
-                const section = header.closest('.accordion-section');
-                const isOpen  = section.classList.contains('open');
-                if (isOpen) {
-                    // Allow collapsing by clicking again
-                    const body = section.querySelector('.accordion-body');
-                    const icon = section.querySelector('.accordion-icon');
-                    section.classList.remove('open');
-                    header.setAttribute('aria-expanded', 'false');
-                    body.setAttribute('hidden', '');
-                    icon.style.transform = '';
-                    sidebarBtns.forEach(btn => {
-                        if (btn.dataset.target === section.id) btn.classList.remove('active');
-                    });
-                } else {
-                    openSection(section.id);
-                }
-            });
-        });
-    </script>
 </body>
 </html>

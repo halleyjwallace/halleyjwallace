@@ -2150,3 +2150,5 @@ footer {
     .haptic-spec-grid { grid-template-columns: 1fr; }
 }
 .haptic-video video { max-height: 560px; background: #000; }
+.haptic-tall .proj-photo-item img { aspect-ratio: 3 / 4; }
+.haptic-setup img { max-height: 640px; width: auto; max-width: 100%; margin: 0 auto; }

@@ -237,6 +237,17 @@
                                 close after contact</strong> can.
                             </p>
 
+                            <div class="proj-photo-grid">
+                                <figure class="proj-photo-item">
+                                    <img src="assets/images/haptic_fsr_hard.jpg" alt="Force sensor on the grasper jaw tip pressing a hard wooden block" loading="lazy">
+                                    <figcaption>Force sensor at the jaw tip on a <strong>hard</strong> object: the jaws barely close.</figcaption>
+                                </figure>
+                                <figure class="proj-photo-item">
+                                    <img src="assets/images/haptic_fsr_soft.jpg" alt="Force sensor on the grasper jaw tip compressing soft pink foam" loading="lazy">
+                                    <figcaption>The same sensor on a <strong>soft</strong> object: the foam compresses and the jaws close further.</figcaption>
+                                </figure>
+                            </div>
+
                             <h3 class="haptic-h3">What I built</h3>
                             <p>
                                 A mock laparoscopic grasper with sensors on the jaws and hinge, an Arduino
@@ -275,8 +286,8 @@
                             <h4 class="haptic-h4">Compliance mode (the main control law)</h4>
                             <ul class="acc-conf-list">
                                 <li><strong>No contact:</strong> servos at neutral (90°)</li>
-                                <li><strong>Contact, little closure (hard):</strong> light stretch, 8°</li>
-                                <li><strong>Contact, closure past the learned threshold (soft):</strong> heavy stretch, 40°</li>
+                                <li><strong>Contact, little closure (hard):</strong> light stretch (default 8°, adjustable in the app)</li>
+                                <li><strong>Contact, closure past the learned threshold (soft):</strong> heavy stretch (default 40°)</li>
                                 <li><strong>Release:</strong> both servos return to neutral</li>
                             </ul>
 
@@ -294,13 +305,15 @@
                                 self-test with simulated sensor data.
                             </p>
 
-                            <!-- MEDIA SLOTS: build photos. Replace each div with:
-                                 <figure class="proj-photo-item"><img src="assets/images/FILE.jpg" alt="..."><figcaption>...</figcaption></figure> -->
-                            <div class="proj-photo-grid">
-                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the instrumented grasper (FSRs and flex sensor)</span></div>
-                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the skin-stretch device on the forearm</span></div>
-                                <div class="media-slot"><i class="fas fa-camera"></i><span>Photo coming soon: the hand-soldered perfboard</span></div>
-                                <div class="media-slot"><i class="fas fa-desktop"></i><span>Screenshot coming soon: the MATLAB app during a live session</span></div>
+                            <div class="proj-photo-grid haptic-tall">
+                                <figure class="proj-photo-item">
+                                    <img src="assets/images/haptic_wearable.jpg" alt="Rack-and-pinion skin-stretch wearable with two servos strapped to the forearm" loading="lazy">
+                                    <figcaption>Rack-and-pinion skin-stretch wearable: two servos drive opposing racks that move skin contacts on the forearm.</figcaption>
+                                </figure>
+                                <figure class="proj-photo-item">
+                                    <img src="assets/images/haptic_flex.jpg" alt="Flex sensor zip-tied along the laparoscopic grasper" loading="lazy">
+                                    <figcaption>Flex sensor mounted along the grasper. Its resistance changes as the jaws close.</figcaption>
+                                </figure>
                             </div>
 
                             <h3 class="haptic-h3">Results</h3>
@@ -309,6 +322,10 @@
                                 They grasped each one with the instrumented grasper and said whether it was
                                 soft or hard, first with haptics off and then with haptics on.
                             </p>
+                                <figure class="proj-photo-item haptic-figure haptic-setup">
+                                    <img src="assets/images/haptic_setup.jpg" alt="Experimental setup: grasper inserted into an opaque box, MATLAB app on the laptop, stretch wearable on the forearm" loading="lazy">
+                                    <figcaption>Experimental setup: the objects sit inside an opaque box, so the participant grasps them through an opening without seeing them. The MATLAB app and the forearm stretch wearable are in view.</figcaption>
+                                </figure>
                             <figure class="proj-photo-item haptic-figure">
                                 <img src="assets/images/haptic_accuracy.png" alt="Bar chart: hard vs. soft identification accuracy. Haptics off 50% for all three users; haptics on 90%, 80%, 80%, average 83%.">
                                 <figcaption>Identification accuracy with haptics off vs. on. With haptics off, every participant was at chance (50%). With haptics on: 90%, 80% and 80% (average 83%).</figcaption>

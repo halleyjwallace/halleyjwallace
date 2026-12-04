@@ -191,75 +191,93 @@
                         </button>
                         <div class="accordion-body" hidden>
 
-                            <div class="proj-split-row">
-                                <div>
-                                    <p style="margin-top:0.25rem;">
-                                        In laparoscopic surgery, surgeons lose most of their sense of touch,
-                                        so it's hard to tell how stiff or soft tissue is. I built a
-                                        forearm-worn <strong>skin-stretch</strong> device that gives some of
-                                        that feeling back, so the user can tell hard from soft objects they
-                                        can't see.
-                                    </p>
-                                    <p>
-                                        I developed a mechanism with two <strong>force sensors</strong> at the
-                                        tips of the end effectors to detect contact and a <strong>flex
-                                        sensor</strong> that measures the change in resistance as the jaws
-                                        close. At the same grip force, soft objects let the jaws close further
-                                        than hard ones. A <strong>MATLAB app</strong> trains the algorithm on a
-                                        few grasps of each material to find the range that separates them, and
-                                        that range decides the motor output: a light stretch for hard objects
-                                        and a heavy stretch for soft ones, driven by two servos on a
-                                        <strong>rack-and-pinion</strong> mechanism.
-                                    </p>
-                                </div>
-                                <div class="proj-split-video haptic-video">
-                                    <video src="assets/videos/haptic_demo.mp4#t=0.5" controls muted playsinline preload="metadata"></video>
-                                    <p class="gallery-caption" style="padding:0.4rem 0.5rem;font-size:0.74rem;background:var(--bg-alt);font-style:italic;color:var(--text-muted);">The final device: the stretch changes with material stiffness.</p>
-                                </div>
-                            </div>
+                            <h3 class="haptic-h3">Background</h3>
+                            <p>
+                                In laparoscopic surgery, the surgeon works through long tools that pivot at
+                                the incision. This <strong>fulcrum effect</strong> reverses and scales hand
+                                motion and dulls what the surgeon feels, so it's hard to tell how stiff or
+                                soft tissue is. My goal was to improve how accurately a surgeon can classify
+                                materials by giving back some of that sense of touch through
+                                <strong>skin stretch</strong> on the forearm.
+                            </p>
 
-                            <div class="proj-photo-grid">
-                                <figure class="proj-photo-item">
+                            <h3 class="haptic-h3">How it works</h3>
+                            <p>
+                                Hard and soft objects differ in <strong>compliance</strong>, which is how
+                                much an object deforms when you push on it. Squeeze a hard object and the
+                                jaws barely move. Squeeze a soft object with the same force and it deforms,
+                                so the jaws close further. Force alone can't tell them apart, but force
+                                together with how far the jaws travel can.
+                            </p>
+                            <p>
+                                I developed a mechanism with two <strong>force sensors</strong> at the tips
+                                of the end effectors to detect contact and a <strong>flex sensor</strong>
+                                that measures how far the jaws close through its change in resistance. In
+                                the interface I built, the user grasps a soft and a hard object a few times
+                                each, and the system learns the range that separates them. After that, every
+                                grasp is compared to that range to choose the motor output: a
+                                <strong>light stretch</strong> for hard objects and a <strong>heavy
+                                stretch</strong> for soft ones.
+                            </p>
+
+                            <div class="proj-photo-grid haptic-grid">
+                                <figure class="proj-photo-item zoomable">
                                     <img src="assets/images/haptic_fsr_hard.jpg" alt="Force sensor on the grasper jaw tip pressing a hard wooden block" loading="lazy">
                                     <figcaption>Force sensor on a hard object.</figcaption>
                                 </figure>
-                                <figure class="proj-photo-item">
+                                <figure class="proj-photo-item zoomable">
                                     <img src="assets/images/haptic_fsr_soft.jpg" alt="Force sensor on the grasper jaw tip compressing soft foam" loading="lazy">
                                     <figcaption>Force sensor on a soft object.</figcaption>
                                 </figure>
-                            </div>
-                            <div class="proj-photo-grid haptic-three">
-                                <figure class="proj-photo-item">
-                                    <img src="assets/images/haptic_setup.jpg" alt="Experimental setup: grasper reaching into an opaque box, MATLAB app on the laptop, stretch wearable on the forearm" loading="lazy">
-                                    <figcaption>Experimental setup.</figcaption>
-                                </figure>
-                                <figure class="proj-photo-item">
-                                    <img src="assets/images/haptic_wearable.jpg" alt="Rack-and-pinion skin-stretch wearable with two servos on the forearm" loading="lazy">
-                                    <figcaption>Rack-and-pinion skin-stretch wearable.</figcaption>
-                                </figure>
-                                <figure class="proj-photo-item">
+                                <figure class="proj-photo-item zoomable">
                                     <img src="assets/images/haptic_flex.jpg" alt="Flex sensor zip-tied along the laparoscopic grasper" loading="lazy">
-                                    <figcaption>Flex sensor on the grasper.</figcaption>
+                                    <figcaption>Flex sensor measuring jaw closure.</figcaption>
                                 </figure>
                             </div>
 
-                            <p>
-                                In a blind pilot study with 3 participants, accuracy at telling hard from
-                                soft went from <strong>50% (chance)</strong> with haptics off to
-                                <strong>83%</strong> with haptics on.
-                            </p>
-                            <figure class="proj-photo-item no-crop" style="margin:1rem 0;">
-                                <img src="assets/images/haptic_accuracy.png" alt="Bar chart: hard vs. soft identification accuracy, 50% with haptics off and 83% on average with haptics on" loading="lazy">
-                                <figcaption>Hard vs. soft identification accuracy with haptics off and on.</figcaption>
-                            </figure>
+                            <h3 class="haptic-h3">Hardware</h3>
+                            <ul class="acc-conf-list">
+                                <li><strong>Arduino Nano Every</strong> reads the sensors and drives the motors in real time</li>
+                                <li><strong>2 force-sensing resistors</strong> at the jaw tips detect contact</li>
+                                <li><strong>Flex sensor</strong> on the grasper measures jaw closure</li>
+                                <li><strong>2 servo motors</strong> on a rack-and-pinion mechanism stretch the skin, moving in opposite directions (adapted from the open-source QuadStretcher)</li>
+                                <li><strong>Hand-soldered perfboard</strong> connects the sensors, motors, and microcontroller</li>
+                            </ul>
+
+                            <div class="proj-photo-grid haptic-grid">
+                                <figure class="proj-photo-item haptic-video-tile">
+                                    <video src="assets/videos/haptic_demo.mp4#t=0.5" controls muted playsinline preload="metadata"></video>
+                                    <figcaption>Final device: the stretch changes with stiffness.</figcaption>
+                                </figure>
+                                <figure class="proj-photo-item zoomable">
+                                    <img src="assets/images/haptic_wearable.jpg" alt="Rack-and-pinion skin-stretch wearable with two servos on the forearm" loading="lazy">
+                                    <figcaption>Rack-and-pinion skin-stretch wearable.</figcaption>
+                                </figure>
+                                <figure class="proj-photo-item zoomable">
+                                    <img src="assets/images/haptic_setup.jpg" alt="Experimental setup: grasper reaching into an opaque box, interface on the laptop, stretch wearable on the forearm" loading="lazy">
+                                    <figcaption>Setup: objects hidden in a box, interface on the laptop.</figcaption>
+                                </figure>
+                            </div>
+
+                            <h3 class="haptic-h3">Results</h3>
+                            <div class="proj-photo-grid">
+                                <figure class="proj-photo-item no-crop zoomable">
+                                    <img src="assets/images/haptic_accuracy.png" alt="Bar chart: hard vs. soft identification accuracy with haptics off and on" loading="lazy">
+                                    <figcaption>Hard vs. soft identification accuracy with haptics off and on.</figcaption>
+                                </figure>
+                                <figure class="proj-photo-item no-crop zoomable">
+                                    <img src="assets/images/haptic_hard_vs_soft.png" alt="Dot plots of flex resistance change and peak force for hard and soft grasps" loading="lazy">
+                                    <figcaption>Force vs. jaw closure: peak force reads about the same for hard and soft objects, which is why the device measures jaw closure.</figcaption>
+                                </figure>
+                            </div>
 
                             <div class="accordion-links-section">
                                 <h4>Skills &amp; Methods</h4>
                                 <ul class="acc-conf-list">
-                                    <li><strong>Sensor integration:</strong> force-sensing resistors and a flex sensor with voltage-divider circuits</li>
-                                    <li><strong>Embedded control:</strong> real-time Arduino loop with oversampling, smoothing, and hysteresis</li>
+                                    <li><strong>Sensor integration:</strong> force-sensing resistors and a flex sensor on a laparoscopic grasper</li>
+                                    <li><strong>Embedded control:</strong> Arduino code that reads the sensors and drives the servos in real time</li>
                                     <li><strong>Haptic device design:</strong> servo-driven rack-and-pinion skin-stretch wearable</li>
-                                    <li><strong>MATLAB app:</strong> serial communication, live plotting, and training on soft and hard grasps</li>
+                                    <li><strong>Interface design:</strong> MATLAB interface to train the system and run blind tests</li>
                                     <li><strong>User study:</strong> blind hard vs. soft identification with haptics off and on</li>
                                 </ul>
 

@@ -54,3 +54,52 @@ navLinks.addEventListener('click', e => {
         navLinks.classList.remove('open');
     }
 });
+
+// Expandable images: any <figure class="zoomable"> gets an expand button
+(() => {
+    const figures = document.querySelectorAll('figure.zoomable');
+    if (!figures.length) return;
+
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><img alt=""><p></p>';
+    document.body.appendChild(box);
+    const boxImg = box.querySelector('img');
+    const boxCap = box.querySelector('p');
+    let lastFocus = null;
+
+    const open = fig => {
+        const img = fig.querySelector('img');
+        const cap = fig.querySelector('figcaption');
+        boxImg.src = img.currentSrc || img.src;
+        boxImg.alt = img.alt;
+        boxCap.textContent = cap ? cap.textContent : '';
+        lastFocus = document.activeElement;
+        box.hidden = false;
+        box.querySelector('.lightbox-close').focus();
+    };
+    const close = () => {
+        box.hidden = true;
+        boxImg.src = '';
+        if (lastFocus) lastFocus.focus();
+    };
+
+    figures.forEach(fig => {
+        const btn = document.createElement('button');
+        btn.className = 'zoom-btn';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Expand image');
+        btn.innerHTML = '<i class="fas fa-expand"></i>';
+        btn.addEventListener('click', () => open(fig));
+        fig.querySelector('img').addEventListener('click', () => open(fig));
+        fig.appendChild(btn);
+    });
+
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !box.hidden) close();
+    });
+})();
